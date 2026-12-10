@@ -4,6 +4,98 @@
   height: 330px;
 }
 
+#gate .scroll {
+  width: min(82vw, 330px);
+  margin-inline: auto;
+}
+
+#gate .scroll-clip,
+#gate .scroll-paper {
+  width: 100%;
+}
+
+#gate .sound-hint {
+  position: absolute;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  margin-top: 0;
+}
+
+.ev.main,
+.venue-card,
+.cd div {
+  transition: transform 350ms cubic-bezier(0.2, 0.7, 0.2, 1), border-color 350ms ease;
+}
+
+.art img {
+  transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.btn {
+  transition: transform 250ms ease, background 250ms ease, color 250ms ease, box-shadow 250ms ease;
+}
+
+.petal-burst {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.rose-petal {
+  position: absolute;
+  top: -24px;
+  width: var(--petal-size);
+  height: 42px;
+  border-radius: 100% 0 100% 0;
+  background: linear-gradient(145deg, #f9b9c3 0%, #d94461 55%, #a21e3c 100%);
+  box-shadow: inset -2px -2px 3px rgba(90, 0, 20, 0.16);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: rose-petal-fall 5s cubic-bezier(0.36, 0.05, 0.72, 0.99) both;
+}
+
+@keyframes rose-petal-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -4vh, 0) rotate(0deg);
+  }
+  10% {
+    opacity: 0.95;
+  }
+  25% {
+    transform: translate3d(var(--petal-sway), 25vh, 0) rotate(120deg);
+  }
+  55% {
+    transform: translate3d(var(--petal-drift), 58vh, 0) rotate(-100deg);
+  }
+  80% {
+    opacity: 0.9;
+    transform: translate3d(var(--petal-sway), 84vh, 0) rotate(220deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--petal-drift), 110vh, 0) rotate(var(--petal-spin));
+  }
+}
+
+@media (hover: hover) {
+  .ev.main:hover,
+  .venue-card:hover,
+  .cd div:hover {
+    transform: translateY(-3px);
+  }
+
+  .art:hover img {
+    transform: scale(1.035);
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(74, 36, 18, 0.18);
+  }
+}
+
 #gate.open .scroll-body {
   height: 0;
 }

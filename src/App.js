@@ -1,10 +1,29 @@
 import { useEffect, useState } from 'react';
 import './App.css';
 
+const petalRandom = (index, seed) => {
+  const value = Math.sin((index + 1) * 127.1 + seed * 311.7) * 43758.5453;
+  return value - Math.floor(value);
+};
+
+const rosePetals = Array.from({ length: 30 }, (_, index) => {
+  const delay = Math.round(petalRandom(index, 1) * 220) / 100;
+  return {
+    left: `${(petalRandom(index, 2) * 100).toFixed(2)}%`,
+    animationDelay: `${delay}s`,
+    animationDuration: `${5 - delay}s`,
+    '--petal-drift': `${Math.round((petalRandom(index, 3) * 2 - 1) * 100)}px`,
+    '--petal-sway': `${Math.round((petalRandom(index, 4) * 2 - 1) * 80)}px`,
+    '--petal-spin': `${Math.round((petalRandom(index, 5) * 2 - 1) * 1080)}deg`,
+    '--petal-size': `${Math.round(22 + petalRandom(index, 6) * 18)}px`,
+  };
+});
+
 function App() {
   const [gateOpen, setGateOpen] = useState(false);
   const [gateHidden, setGateHidden] = useState(false);
   const [gateUnrolled, setGateUnrolled] = useState(false);
+  const [petalsReleased, setPetalsReleased] = useState(false);
   const [countdown, setCountdown] = useState({ days: 0, hours: 0, mins: 0, secs: 0 });
 
   useEffect(() => {
@@ -34,6 +53,7 @@ function App() {
 
   const openInvitation = () => {
     setGateOpen(true);
+    setPetalsReleased(true);
     document.body.classList.add('open');
     window.setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 300);
     window.setTimeout(() => setGateHidden(true), 2200);
@@ -83,6 +103,14 @@ function App() {
         </div>
         <p className="sound-hint">Best with sound on</p>
       </section>
+
+      {petalsReleased && (
+        <div className="petal-burst" aria-hidden="true">
+          {rosePetals.map((petal, index) => (
+            <span className="rose-petal" key={index} style={petal} />
+          ))}
+        </div>
+      )}
 
       <main className="paper">
         <div className="thoranam" />
