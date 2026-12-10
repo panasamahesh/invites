@@ -46,13 +46,13 @@
   position: absolute;
   top: -24px;
   width: var(--petal-size);
-  height: 42px;
+  height: 52px;
   border-radius: 100% 0 100% 0;
   background: linear-gradient(145deg, #f9b9c3 0%, #d94461 55%, #a21e3c 100%);
   box-shadow: inset -2px -2px 3px rgba(90, 0, 20, 0.16);
   opacity: 0;
   will-change: transform, opacity;
-  animation: rose-petal-fall 5s cubic-bezier(0.36, 0.05, 0.72, 0.99) both infinite;
+  animation: rose-petal-fall 10s cubic-bezier(0.36, 0.05, 0.72, 0.99) both infinite;
 }
 
 @keyframes rose-petal-fall {

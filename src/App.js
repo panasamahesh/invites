@@ -9,9 +9,9 @@ const petalRandom = (index, seed) => {
 const rosePetals = Array.from({ length: 10 }, (_, index) => {
   const delay = Math.round(petalRandom(index, 1) * 220) / 100;
   return {
-    left: `${(petalRandom(index, 2) * 100).toFixed(2)}%`,
+    left: `${index * 10}%`,
     animationDelay: `${delay}s`,
-    animationDuration: `${5 - delay}s`,
+    animationDuration: '10s',
     '--petal-drift': `${Math.round((petalRandom(index, 3) * 2 - 1) * 100)}px`,
     '--petal-sway': `${Math.round((petalRandom(index, 4) * 2 - 1) * 80)}px`,
     '--petal-spin': `${Math.round((petalRandom(index, 5) * 2 - 1) * 1080)}deg`,
