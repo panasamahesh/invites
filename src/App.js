@@ -15,11 +15,11 @@ const rosePetals = Array.from({ length: 10 }, (_, index) => {
     '--petal-drift': `${Math.round((petalRandom(index, 3) * 2 - 1) * 100)}px`,
     '--petal-sway': `${Math.round((petalRandom(index, 4) * 2 - 1) * 80)}px`,
     '--petal-spin': `${Math.round((petalRandom(index, 5) * 2 - 1) * 1080)}deg`,
-    '--petal-size': `${Math.round(22 + petalRandom(index, 6) * 18)}px`,
+    '--petal-size': `${Math.round(28 + petalRandom(index, 6) * 22)}px`,
   };
 });
 
-const sparkParticles = Array.from({ length: 14 }, (_, index) => {
+const sparkParticles = Array.from({ length: 24 }, (_, index) => {
   const duration = 4 + petalRandom(index, 8) * 3.5;
   return {
     left: `${(petalRandom(index, 9) * 100).toFixed(2)}%`,
