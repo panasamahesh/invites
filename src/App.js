@@ -11,7 +11,7 @@ const rosePetals = Array.from({ length: 10 }, (_, index) => {
   return {
     left: `${index * 10}%`,
     animationDelay: `${delay}s`,
-    animationDuration: '10s',
+    animationDuration: index % 2 === 0 ? '5s' : '7s',
     '--petal-drift': `${Math.round((petalRandom(index, 3) * 2 - 1) * 100)}px`,
     '--petal-sway': `${Math.round((petalRandom(index, 4) * 2 - 1) * 80)}px`,
     '--petal-spin': `${Math.round((petalRandom(index, 5) * 2 - 1) * 1080)}deg`,

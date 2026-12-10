@@ -14,7 +14,18 @@ test('releases rose petals when opening the invitation', () => {
   expect(petals.map((petal) => petal.style.left)).toEqual(
     Array.from({ length: 10 }, (_, index) => `${index * 10}%`)
   );
-  expect(petals.every((petal) => petal.style.animationDuration === '10s')).toBe(true);
+  expect(petals.map((petal) => petal.style.animationDuration)).toEqual([
+    '5s',
+    '7s',
+    '5s',
+    '7s',
+    '5s',
+    '7s',
+    '5s',
+    '7s',
+    '5s',
+    '7s',
+  ]);
   expect(new Set(petals.map((petal) => petal.style.animationDelay)).size).toBeGreaterThan(6);
   expect(new Set(petals.map((petal) => petal.style.getPropertyValue('--petal-drift'))).size).toBeGreaterThan(6);
   expect(sparkles).toHaveLength(24);
