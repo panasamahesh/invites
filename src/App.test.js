@@ -8,8 +8,8 @@ test('releases rose petals when opening the invitation', () => {
 
   const petals = Array.from(container.querySelectorAll('.rose-petal'));
 
-  expect(petals).toHaveLength(30);
-  expect(new Set(petals.map((petal) => petal.style.left)).size).toBeGreaterThan(20);
-  expect(new Set(petals.map((petal) => petal.style.animationDelay)).size).toBeGreaterThan(20);
-  expect(new Set(petals.map((petal) => petal.style.getPropertyValue('--petal-drift'))).size).toBeGreaterThan(20);
+  expect(petals).toHaveLength(10);
+  expect(new Set(petals.map((petal) => petal.style.left)).size).toBeGreaterThan(6);
+  expect(new Set(petals.map((petal) => petal.style.animationDelay)).size).toBeGreaterThan(6);
+  expect(new Set(petals.map((petal) => petal.style.getPropertyValue('--petal-drift'))).size).toBeGreaterThan(6);
 });

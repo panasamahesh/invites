@@ -6,7 +6,7 @@ const petalRandom = (index, seed) => {
   return value - Math.floor(value);
 };
 
-const rosePetals = Array.from({ length: 30 }, (_, index) => {
+const rosePetals = Array.from({ length: 10 }, (_, index) => {
   const delay = Math.round(petalRandom(index, 1) * 220) / 100;
   return {
     left: `${(petalRandom(index, 2) * 100).toFixed(2)}%`,

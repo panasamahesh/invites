@@ -52,7 +52,7 @@
   box-shadow: inset -2px -2px 3px rgba(90, 0, 20, 0.16);
   opacity: 0;
   will-change: transform, opacity;
-  animation: rose-petal-fall 5s cubic-bezier(0.36, 0.05, 0.72, 0.99) both;
+  animation: rose-petal-fall 5s cubic-bezier(0.36, 0.05, 0.72, 0.99) both infinite;
 }
 
 @keyframes rose-petal-fall {
@@ -61,7 +61,7 @@
     transform: translate3d(0, -4vh, 0) rotate(0deg);
   }
   10% {
-    opacity: 0.95;
+    opacity: 0.4;
   }
   25% {
     transform: translate3d(var(--petal-sway), 25vh, 0) rotate(120deg);
@@ -70,7 +70,7 @@
     transform: translate3d(var(--petal-drift), 58vh, 0) rotate(-100deg);
   }
   80% {
-    opacity: 0.9;
+    opacity: 0.32;
     transform: translate3d(var(--petal-sway), 84vh, 0) rotate(220deg);
   }
   100% {
