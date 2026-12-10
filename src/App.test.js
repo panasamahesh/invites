@@ -7,9 +7,12 @@ test('releases rose petals when opening the invitation', () => {
   fireEvent.click(screen.getByRole('button', { name: /tap to enter/i }));
 
   const petals = Array.from(container.querySelectorAll('.rose-petal'));
+  const sparkles = Array.from(container.querySelectorAll('.spark-particle'));
 
   expect(petals).toHaveLength(10);
   expect(new Set(petals.map((petal) => petal.style.left)).size).toBeGreaterThan(6);
   expect(new Set(petals.map((petal) => petal.style.animationDelay)).size).toBeGreaterThan(6);
   expect(new Set(petals.map((petal) => petal.style.getPropertyValue('--petal-drift'))).size).toBeGreaterThan(6);
+  expect(sparkles).toHaveLength(14);
+  expect(new Set(sparkles.map((sparkle) => sparkle.style.left)).size).toBeGreaterThan(10);
 });

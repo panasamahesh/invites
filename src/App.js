@@ -19,6 +19,18 @@ const rosePetals = Array.from({ length: 10 }, (_, index) => {
   };
 });
 
+const sparkParticles = Array.from({ length: 14 }, (_, index) => {
+  const duration = 4 + petalRandom(index, 8) * 3.5;
+  return {
+    left: `${(petalRandom(index, 9) * 100).toFixed(2)}%`,
+    animationDelay: `${-(petalRandom(index, 10) * duration).toFixed(2)}s`,
+    animationDuration: `${duration.toFixed(2)}s`,
+    '--particle-drift': `${Math.round((petalRandom(index, 11) * 2 - 1) * 70)}px`,
+    '--particle-sway': `${Math.round((petalRandom(index, 12) * 2 - 1) * 45)}px`,
+    '--particle-size': `${Math.round(3 + petalRandom(index, 13) * 4)}px`,
+  };
+});
+
 function App() {
   const [gateOpen, setGateOpen] = useState(false);
   const [gateHidden, setGateHidden] = useState(false);
@@ -108,6 +120,9 @@ function App() {
         <div className="petal-burst" aria-hidden="true">
           {rosePetals.map((petal, index) => (
             <span className="rose-petal" key={index} style={petal} />
+          ))}
+          {sparkParticles.map((particle, index) => (
+            <span className="spark-particle" key={`spark-${index}`} style={particle} />
           ))}
         </div>
       )}
