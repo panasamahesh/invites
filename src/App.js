@@ -363,14 +363,6 @@ function App() {
           src="/assets/img/music-symbol.jpg"
           alt=""
           draggable="false"
-          style={{
-            width: 34,
-            height: 34,
-            borderRadius: '50%',
-            objectFit: 'cover',
-            mixBlendMode: 'screen',
-            animation: musicPlaying ? 'beat 1.6s ease-in-out infinite' : 'none',
-          }}
         />
         <span className="m-off" />
       </button>
