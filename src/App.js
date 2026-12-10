@@ -1,23 +1,219 @@
-import logo from './logo.svg';
+import { useEffect, useState } from 'react';
 import './App.css';
 
 function App() {
+  const [gateOpen, setGateOpen] = useState(false);
+  const [gateHidden, setGateHidden] = useState(false);
+  const [gateUnrolled, setGateUnrolled] = useState(false);
+  const [countdown, setCountdown] = useState({ days: 0, hours: 0, mins: 0, secs: 0 });
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setGateUnrolled(true), 300);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    const target = new Date('2026-12-13T08:01:00+05:30').getTime();
+    const update = () => {
+      const distance = Math.max(0, target - Date.now());
+      setCountdown({
+        days: Math.floor(distance / 86400000),
+        hours: Math.floor((distance / 3600000) % 24),
+        mins: Math.floor((distance / 60000) % 60),
+        secs: Math.floor((distance / 1000) % 60),
+      });
+    };
+    update();
+    const timer = window.setInterval(update, 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    document.body.classList.toggle('locked', !gateOpen);
+  }, [gateOpen]);
+
+  const openInvitation = () => {
+    setGateOpen(true);
+    document.body.classList.add('open');
+    window.setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 300);
+    window.setTimeout(() => setGateHidden(true), 2200);
+  };
+
+  const shareInvite = async () => {
+    const data = { title: 'Navya & Prudhvi Wedding', text: 'We invite you to celebrate with us!', url: window.location.href };
+    if (navigator.share) {
+      await navigator.share(data);
+    } else {
+      await navigator.clipboard?.writeText(window.location.href);
+      window.alert('Invitation link copied');
+    }
+  };
+
+  const calendarUrl = (title, start, end) =>
+    `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${start}/${end}&location=${encodeURIComponent('Sri Conventions, Rajavolu, Rajahmundry')}`;
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <section id="gate" className={`${gateUnrolled ? 'unrolled' : ''} ${gateOpen ? 'open' : ''} ${gateHidden ? 'gone' : ''}`} aria-label="Open the invitation">
+        <div className="door door-l"><span className="ring" /></div>
+        <div className="door door-r"><span className="ring" /></div>
+        <div className="gate-deco">
+          <div className="g-thoranam" />
+          {[1, 2, 3, 4].map((n) => <div key={n} className={`g-garland gg-${n}`} />)}
+          <img className="g-parrot gp-l" src="/assets/img/parrot-down.webp" alt="" />
+          <img className="g-parrot gp-r" src="/assets/img/parrot-down.webp" alt="" />
+        </div>
+        <div className="scroll">
+          <span className="rod" />
+          <div className="scroll-body">
+            <div className="scroll-clip">
+              <div className="scroll-paper">
+                <p className="gate-sri"><span className="te">శుభలేఖ</span>Wedding Invitation</p>
+                <div className="gate-names">
+                  <span className="gn">Bride name </span>
+                  <span className="amp">&amp;</span>
+                  <span className="gn">Groom name</span>
+                </div>
+                <p className="gate-date">Date</p>
+                <button id="openBtn" type="button" onClick={openInvitation}>Tap to Enter</button>
+              </div>
+            </div>
+          </div>
+          <span className="rod" />
+        </div>
+        <p className="sound-hint">Best with sound on</p>
+      </section>
+
+      <main className="paper">
+        <div className="thoranam" />
+        <section className="hero">
+          <p className="sri">|| శ్రీరస్తు || శుభమస్తు || అవిఘ్నమస్తు ||</p>
+          <figure className="art hero-art reveal">
+            <img src="/assets/img/jeelakarra.webp" alt="Bride and groom at jeelakarra-bellam" />
+          </figure>
+          <p className="lead">With the blessings of our elders,<br />we joyfully invite you<br />to the wedding of</p>
+          <h1 className="names"><span className="n1">Bride name</span><span className="amp">&amp;</span><span className="n2">Groom name</span></h1>
+          <p className="creds"><span>bride father</span><span>Groom father name</span></p>
+          <p className="names-te">Bride name ❖ Groom name</p>
+          <div className="date-badge">
+            <span className="db-side">Sunday</span>
+            <span className="db-mid"><b>07</b><i>December 2026</i></span>
+            <span className="db-side">8:01 AM</span>
+          </div>
+          <p className="hashtag">#NavaVasantham</p>
+        </section>
+
+        <div className="divider"><span /></div>
+
+        <section className="count">
+          <p className="kicker">Counting down to the Muhurtham</p>
+          <div className="cd">
+            <div><b>{String(countdown.days).padStart(2, '0')}</b><span>Days</span></div>
+            <div><b>{String(countdown.hours).padStart(2, '0')}</b><span>Hours</span></div>
+            <div><b>{String(countdown.mins).padStart(2, '0')}</b><span>Mins</span></div>
+            <div><b>{String(countdown.secs).padStart(2, '0')}</b><span>Secs</span></div>
+          </div>
+        </section>
+
+        <div className="divider"><span /></div>
+
+        <section className="events">
+          <h2 className="sec-title"><span className="te">శుభ కార్యక్రమాలు</span>Wedding Celebrations</h2>
+          <article className="ev">
+            <figure className="art"><img src="/assets/img/haldi2.webp" alt="Haldi ceremony" loading="lazy" /></figure>
+            <div className="ev-copy">
+              <h3>Haldi <span className="te">హల్దీ</span></h3>
+              <p className="ev-when"><b>day  </b><span>Complete date</span><i>7:00 AM onwards</i></p>
+              <p className="ev-where"><b>Convention name</b><span>Address</span></p>
+              <div className="btns"><a className="btn chip" href={calendarUrl('Haldi Ceremony', '20261212T013000Z', '20261212T033000Z')}>Add to Calendar</a></div>
+            </div>
+          </article>
+          <article className="ev alt">
+            <figure className="art"><img src="/assets/img/pellikuthuru.webp" alt="Pellikuthuru ceremony" loading="lazy" /></figure>
+            <div className="ev-copy">
+              <h3>Pellikuthuru <span className="te">పెళ్లికూతురు</span></h3>
+              <p className="ev-when"><b>day  </b><span>Complete date</span><i>5:00 PM onwards</i></p>
+              <p className="ev-where"><b>Convention name</b><span>Address </span></p>
+              <div className="btns"><a className="btn chip" href={calendarUrl('Pellikuthuru', '20261212T113000Z', '20261212T133000Z')}>Add to Calendar</a></div>
+            </div>
+          </article>
+          <article className="ev main">
+            <span className="flag">The Wedding</span>
+            <figure className="art"><img src="/assets/img/mangalya.webp" alt="Mangalyadharanam" loading="lazy" /></figure>
+            <div className="ev-copy">
+              <h3>Muhurtham <span className="te">శుభ ముహూర్తం</span></h3>
+              <p className="ev-when"><b>day</b><span>Complete date</span><i>8:01 AM</i><em>Lunch follows</em></p>
+              <p className="ev-where"><b>convention name</b><span>Address </span></p>
+              <div className="btns"><a className="btn solid" href={calendarUrl('Navya & Prudhvi Wedding', '20261213T023100Z', '20261213T053100Z')}>Add to Calendar</a></div>
+            </div>
+          </article>
+          <article className="ev">
+            <figure className="art"><img src="/assets/img/gowripooja.webp" alt="Vratham pooja" loading="lazy" /></figure>
+            <div className="ev-copy">
+              <h3>Vratham <span className="te">వ్రతం</span></h3>
+              <p className="ev-when"><b>day</b><span>Complete date</span></p>
+              <p className="ev-where"><b>convention name</b><span>Address </span></p>
+            </div>
+          </article>
+          <article className="ev alt">
+            <figure className="art"><img src="/assets/img/varamala.webp" alt="Reception" loading="lazy" /></figure>
+            <div className="ev-copy">
+              <h3>Reception <span className="te">రిసెప్షన్</span></h3>
+              <p className="ev-when"><b>day</b><span>Complete date</span><i>11:00 AM onwards</i><em>Lunch follows</em></p>
+              <p className="ev-where"><b>convention name</b><span>Address     </span></p>
+              <div className="btns two"><a className="btn chip" href={calendarUrl('Wedding Reception', '20261216T053000Z', '20261216T093000Z')}>Add to Calendar</a><a className="btn chip" href="https://www.google.com/maps/search/?api=1&query=Royal%20Conventions%20Parvathipuram">Directions</a></div>
+            </div>
+          </article>
+        </section>
+
+        <div className="divider"><span /></div>
+
+        <section className="venue">
+          <h2 className="sec-title"><span className="te">కళ్యాణ వేదిక</span>Wedding Venue</h2>
+          <div className="venue-card">
+            <p className="v-name"> Convention name</p>
+            <p className="v-addr">adress,<span>village – address</span><span>distict and state </span></p>
+            <div className="btns center"><a className="btn solid" href="https://www.google.com/maps/search/?api=1&query=Sri%20Conventions%20Rajavolu%20Rajahmundry">Get Directions</a></div>
+          </div>
+        </section>
+
+        <div className="divider"><span /></div>
+
+        <section className="rituals">
+          <h2 className="sec-title"><span className="te">పెళ్లి వేడుకలు</span>The Wedding Rituals</h2>
+          <div className="strip">
+            {[['samavartana.webp', 'సమావర్తనం', 'Samavartanam'], ['edurukolu.webp', 'ఎదురుకోలు', 'Edurukolu'], ['kanyadanam.webp', 'కన్యాదానం', 'Kanyadanam'], ['saptapadi.webp', 'సప్తపది', 'Saptapadi']].map(([file, te, en]) => (
+              <figure className="rit" key={file}><img src={`/assets/img/${file}`} alt={en} loading="lazy" /><figcaption><span className="te">{te}</span>{en}</figcaption></figure>
+            ))}
+          </div>
+          <div className="strip-nav"><p className="sn-hint">Swipe</p></div>
+        </section>
+
+        <div className="divider"><span /></div>
+
+        <section className="families">
+          <p className="fam-kicker">With love and blessings from</p>
+          <div className="fam-list">
+            <p className="fam-pair"><span>blessing one</span><span><i>&amp;</i> blessing two</span></p>
+            <p className="fam-pair"><span>blessing three</span><span><i>&amp;</i> blessing four</span></p>
+            <p className="fam-pair"><span>blessing five</span><span><i>&amp;</i> blessing six</span></p>
+          </div>
+          <p className="fam-kids-label">Little hearts waiting to celebrate</p>
+          <p className="fam-kids">Ishaanvi &amp; Shanmukh Mayaank</p>
+        </section>
+
+        <div className="divider"><span /></div>
+
+        <section className="closing">
+          <figure className="art close-art"><img src="/assets/img/talambralu.webp" alt="The couple" loading="lazy" /></figure>
+          <p className="bless"><span>సకుటుంబ సపరివార సమేతంగా విచ్చేసి,</span><span>వధూవరులను ఆశీర్వదించవలసిందిగా ప్రార్థన.</span></p>
+          <p className="bless-en">Your presence and blessings will make our celebration complete.</p>
+          <p className="sign"><span>bride name</span><span className="amp">&amp;</span><span>groom name</span></p>
+          <p className="hashtag end">#NavaVasantham</p>
+          <button className="btn share" type="button" onClick={shareInvite}>Share this invite</button>
+        </section>
+        <div className="foot-band" />
+      </main>
     </div>
   );
 }

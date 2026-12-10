@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 96" width="72" height="96">
+<defs>
+<radialGradient id="m" cx=".45" cy=".4" r=".6"><stop offset="0" stop-color="#ffd23a"/><stop offset=".55" stop-color="#f59a14"/><stop offset="1" stop-color="#d9620b"/></radialGradient>
+<radialGradient id="y" cx=".45" cy=".4" r=".6"><stop offset="0" stop-color="#fff07a"/><stop offset=".6" stop-color="#f7c51e"/><stop offset="1" stop-color="#e09a0c"/></radialGradient>
+<linearGradient id="l" x1="0" x2="1"><stop offset="0" stop-color="#2f6b22"/><stop offset=".5" stop-color="#4f9a33"/><stop offset="1" stop-color="#2c6320"/></linearGradient>
+<g id="leaf"><path d="M0 0 C 9 14, 10 40, 0 62 C -10 40, -9 14, 0 0 Z" fill="url(#l)" stroke="#24521a" stroke-width=".8"/><path d="M0 2 L0 60" stroke="#9fd17a" stroke-width=".9" opacity=".8"/><path d="M0 14 l5 -4 M0 24 l6 -5 M0 34 l6 -5 M0 44 l5 -4 M0 14 l-5 -4 M0 24 l-6 -5 M0 34 l-6 -5 M0 44 l-5 -4" stroke="#8cc466" stroke-width=".5" opacity=".6"/></g>
+<g id="mg"><circle r="6.6" fill="url(#m)"/><circle r="6.6" fill="none" stroke="#b9500a" stroke-width=".6" stroke-dasharray="1.6 1.2" opacity=".8"/><circle r="2" fill="#c45a0a" opacity=".5"/></g>
+<g id="yg"><circle r="6" fill="url(#y)"/><circle r="6" fill="none" stroke="#c98a07" stroke-width=".6" stroke-dasharray="1.6 1.2" opacity=".8"/></g>
+</defs>
+<path d="M0 4 L72 4" stroke="#7a3d12" stroke-width="1.2"/>
+<use href="#leaf" transform="translate(18 9) rotate(-6)"/>
+<use href="#leaf" transform="translate(54 9) rotate(6)"/>
+<g><use href="#yg" x="36" y="17"/><use href="#mg" x="36" y="29"/><use href="#yg" x="36" y="41"/><use href="#mg" x="36" y="53"/><path d="M36 58 l-3 8 h6 z" fill="#b3261e"/></g>
+<use href="#mg" x="6" y="7"/><use href="#yg" x="18" y="7"/><use href="#mg" x="30" y="7"/><use href="#yg" x="42" y="7"/><use href="#mg" x="54" y="7"/><use href="#yg" x="66" y="7"/>
+</svg>
