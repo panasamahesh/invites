@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import './App.css';
 
 const petalRandom = (index, seed) => {
@@ -31,12 +31,23 @@ const sparkParticles = Array.from({ length: 24 }, (_, index) => {
   };
 });
 
+const instrumentalMelodies = [
+  [523.25, 587.33, 659.25, 783.99, 659.25, 587.33, 523.25, 392],
+  [587.33, 659.25, 783.99, 880, 783.99, 659.25, 587.33, 440],
+  [523.25, 698.46, 783.99, 1046.5, 783.99, 698.46, 523.25, 392],
+];
+
 function App() {
   const [gateOpen, setGateOpen] = useState(false);
   const [gateHidden, setGateHidden] = useState(false);
   const [gateUnrolled, setGateUnrolled] = useState(false);
   const [petalsReleased, setPetalsReleased] = useState(false);
+  const [musicPlaying, setMusicPlaying] = useState(false);
+  const [musicError, setMusicError] = useState('');
   const [countdown, setCountdown] = useState({ days: 0, hours: 0, mins: 0, secs: 0 });
+  const audioContextRef = useRef(null);
+  const musicGainRef = useRef(null);
+  const musicTimerRef = useRef(null);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setGateUnrolled(true), 300);
@@ -62,6 +73,88 @@ function App() {
   useEffect(() => {
     document.body.classList.toggle('locked', !gateOpen);
   }, [gateOpen]);
+
+  useEffect(() => () => {
+    window.clearInterval(musicTimerRef.current);
+    const context = audioContextRef.current;
+    if (context && context.state !== 'closed') {
+      context.close().catch((error) => console.error('Could not close the invitation music.', error));
+    }
+  }, []);
+
+  const toggleMusic = async () => {
+    setMusicError('');
+
+    if (musicPlaying && audioContextRef.current && musicGainRef.current) {
+      const context = audioContextRef.current;
+      musicGainRef.current.gain.setTargetAtTime(0, context.currentTime, 0.08);
+      setMusicPlaying(false);
+      return;
+    }
+
+    const existingContext = audioContextRef.current;
+    if (existingContext && musicGainRef.current) {
+      try {
+        await existingContext.resume();
+      } catch (error) {
+        console.error('Could not resume the invitation music.', error);
+        setMusicError('Music could not be resumed. Please try again.');
+        return;
+      }
+      musicGainRef.current.gain.setTargetAtTime(0.18, existingContext.currentTime, 0.08);
+      setMusicPlaying(true);
+      return;
+    }
+
+    let context;
+    try {
+      context = new window.AudioContext();
+      await context.resume();
+    } catch (error) {
+      console.error('Could not start the invitation music.', error);
+      if (context && context.state !== 'closed') {
+        context.close().catch((closeError) => console.error('Could not close the invitation music.', closeError));
+      }
+      setMusicError('Music could not start in this browser.');
+      return;
+    }
+
+    const masterGain = context.createGain();
+    masterGain.gain.setValueAtTime(0, context.currentTime);
+    masterGain.gain.setTargetAtTime(0.18, context.currentTime, 0.08);
+    masterGain.connect(context.destination);
+    audioContextRef.current = context;
+    musicGainRef.current = masterGain;
+
+    const melody = instrumentalMelodies[Math.floor(Math.random() * instrumentalMelodies.length)];
+    const bassNotes = [130.81, 146.83, 164.81, 196];
+    let step = 0;
+    const playNote = (frequency, startTime, duration, volume, type) => {
+      const oscillator = context.createOscillator();
+      const envelope = context.createGain();
+      oscillator.type = type;
+      oscillator.frequency.setValueAtTime(frequency, startTime);
+      envelope.gain.setValueAtTime(0.0001, startTime);
+      envelope.gain.exponentialRampToValueAtTime(volume, startTime + 0.04);
+      envelope.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+      oscillator.connect(envelope);
+      envelope.connect(masterGain);
+      oscillator.start(startTime);
+      oscillator.stop(startTime + duration + 0.05);
+    };
+    const playNextStep = () => {
+      const startTime = context.currentTime + 0.02;
+      playNote(melody[step % melody.length], startTime, 0.48, 0.045, 'sine');
+      if (step % 4 === 0) {
+        playNote(bassNotes[(step / 4) % bassNotes.length], startTime, 1.8, 0.012, 'triangle');
+      }
+      step += 1;
+    };
+
+    playNextStep();
+    musicTimerRef.current = window.setInterval(playNextStep, 560);
+    setMusicPlaying(true);
+  };
 
   const openInvitation = () => {
     setGateOpen(true);
@@ -257,6 +350,50 @@ function App() {
         </section>
         <div className="foot-band" />
       </main>
+      <button
+        className={`music ${musicPlaying ? 'playing' : 'muted'}`}
+        type="button"
+        onClick={toggleMusic}
+        hidden={!gateOpen}
+        aria-label={musicPlaying ? 'Mute music' : 'Play music'}
+        aria-pressed={musicPlaying}
+      >
+        <img
+          className="music-symbol"
+          src="/assets/img/music-symbol.jpg"
+          alt=""
+          draggable="false"
+          style={{
+            width: 34,
+            height: 34,
+            borderRadius: '50%',
+            objectFit: 'cover',
+            mixBlendMode: 'screen',
+            animation: musicPlaying ? 'beat 1.6s ease-in-out infinite' : 'none',
+          }}
+        />
+        <span className="m-off" />
+      </button>
+      {musicError && (
+        <p
+          role="status"
+          style={{
+            position: 'fixed',
+            left: 14,
+            bottom: 'calc(68px + env(safe-area-inset-bottom))',
+            zIndex: 40,
+            maxWidth: 'calc(100vw - 28px)',
+            padding: '8px 12px',
+            borderRadius: 8,
+            background: 'var(--maroon)',
+            color: '#f7e7c4',
+            boxShadow: '0 4px 12px rgba(0, 0, 0, 0.25)',
+            font: '500 11px/1.4 var(--caps)',
+          }}
+        >
+          {musicError}
+        </p>
+      )}
     </div>
   );
 }
