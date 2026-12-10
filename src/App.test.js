@@ -16,15 +16,15 @@ test('releases rose petals when opening the invitation', () => {
   );
   expect(petals.map((petal) => petal.style.animationDuration)).toEqual([
     '5s',
-    '7s',
+    '10s',
     '5s',
-    '7s',
+    '10s',
     '5s',
-    '7s',
+    '10s',
     '5s',
-    '7s',
+    '10s',
     '5s',
-    '7s',
+    '10s',
   ]);
   expect(new Set(petals.map((petal) => petal.style.animationDelay)).size).toBeGreaterThan(6);
   expect(new Set(petals.map((petal) => petal.style.getPropertyValue('--petal-drift'))).size).toBeGreaterThan(6);
